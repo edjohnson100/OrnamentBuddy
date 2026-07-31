@@ -44,8 +44,13 @@ class MyCommandExecuteHandler(adsk.core.CommandEventHandler):
                 if not url.startswith('file:///'):
                     url = 'file:///' + url
                 
-                palette = ui.palettes.add(palette_id, 'Ornament Buddy', url, True, True, True, 350, 600)
+                geometry = ornament_logic._load_config().get('palette_geometry', {})
+                width = geometry.get('width', 350)
+                height = geometry.get('height', 600)
+
+                palette = ui.palettes.add(palette_id, 'Ornament Buddy', url, True, True, True, width, height)
                 palette.dockingState = adsk.core.PaletteDockingStates.PaletteDockStateRight
+                ornament_logic._restore_palette_geometry(palette)
 
                 # --- MOVED HANDLER REGISTRATION HERE ---
                 # Only add the "ear" (handler) when we create the palette.
@@ -53,6 +58,10 @@ class MyCommandExecuteHandler(adsk.core.CommandEventHandler):
                 onHtmlEvent = MyHTMLEventHandler()
                 palette.incomingFromHTML.add(onHtmlEvent)
                 handlers.append(onHtmlEvent)
+
+                onClose = MyPaletteCloseHandler()
+                palette.closed.add(onClose)
+                handlers.append(onClose)
 
             # 2. Show Palette
             palette.isVisible = True
@@ -64,6 +73,14 @@ class MyCommandExecuteHandler(adsk.core.CommandEventHandler):
 
         except:
             if ui: ui.messageBox('Execution Failed:\n{}'.format(traceback.format_exc()))
+
+class MyPaletteCloseHandler(adsk.core.UserInterfaceGeneralEventHandler):
+    def __init__(self):
+        super().__init__()
+    def notify(self, args):
+        palette = ui.palettes.itemById(palette_id)
+        if palette:
+            ornament_logic._save_palette_geometry(palette)
 
 class MyHTMLEventHandler(adsk.core.HTMLEventHandler):
     def __init__(self):
@@ -98,10 +115,32 @@ class MyHTMLEventHandler(adsk.core.HTMLEventHandler):
                 # Pass 'palette' so logic can reset the status message when done
                 ornament_logic.export_files(
                     data.get('folder'),
-                    data.get('formats'), 
+                    data.get('formats'),
                     data.get('filename'),
                     palette
                 )
+
+            elif action == 'export_theme':
+                ornament_logic.export_theme_logic(data.get('content'), data.get('default_name'))
+
+            elif action == 'import_theme':
+                content = ornament_logic.import_theme_logic()
+                if content and palette:
+                    palette.sendInfoToHTML('theme_imported', json.dumps({'content': content}))
+
+            elif action == 'save_imported_theme':
+                theme_id = data.get('id')
+                theme_vars = data.get('vars')
+                if theme_id and isinstance(theme_vars, dict):
+                    ornament_logic.save_imported_theme(theme_id, theme_vars)
+
+            elif action == 'remove_imported_theme':
+                theme_id = data.get('id')
+                if theme_id:
+                    ornament_logic.delete_imported_theme(theme_id)
+
+            elif action == 'reset_imported_themes':
+                ornament_logic.clear_imported_themes()
 
         except:
             if ui: ui.messageBox('HTML Event Failed:\n{}'.format(traceback.format_exc()))
@@ -137,8 +176,10 @@ def run(context):
             resource_dir 
         )
         
-        # Optional: Set toolclip if it exists
-        # cmdDef.toolClipFilename = os.path.join(resource_dir, 'toolClip.png')
+        # toolClip: explicit reference, not relying on Fusion's resourceFolder auto-pickup
+        tool_clip_path = os.path.join(resource_dir, 'toolClip.png')
+        if os.path.exists(tool_clip_path):
+            cmdDef.toolClipFilename = tool_clip_path
         
         onCommandCreated = MyCommandCreatedHandler()
         cmdDef.commandCreated.add(onCommandCreated)
@@ -156,7 +197,9 @@ def stop(context):
     try:
         # 1. Delete Palette
         palette = ui.palettes.itemById(palette_id)
-        if palette: palette.deleteMe()
+        if palette:
+            ornament_logic._save_palette_geometry(palette)
+            palette.deleteMe()
 
         # 2. Delete Control (Button) from Panel
         modify_panel = ui.allToolbarPanels.itemById('SolidModifyPanel')

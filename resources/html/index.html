@@ -8,17 +8,9 @@
     <form novalidate onsubmit="return false;">
         
         <div class="header">
-            <h2>Ornament Buddy</h2>
-            
+            <h2>Ornament Buddy<span id="versionTag" class="version-tag"></span></h2>
+
             <div class="controls-group" style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
-                
-                <div class="theme-switch-wrapper">
-                    <label class="theme-switch" for="theme-checkbox">
-                        <input type="checkbox" id="theme-checkbox" />
-                        <div class="slider"></div>
-                    </label>
-                    <span class="toggle-label" style="width:70px; text-align:right;">Dark Mode</span>
-                </div>
 
                 <div class="theme-switch-wrapper">
                     <label class="theme-switch" for="preview-checkbox">
@@ -29,6 +21,20 @@
                 </div>
 
             </div>
+        </div>
+
+        <div class="theme-manager-row">
+            <select id="themeSelector">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="sepia">Sepia</option>
+            </select>
+            <button type="button" class="theme-icon-btn" id="themeImportBtn" title="Import theme (.theme.json)">⬆</button>
+            <button type="button" class="theme-icon-btn" id="themeExportBtn" title="Export current theme">⬇</button>
+            <button type="button" class="theme-icon-btn" id="themeRemoveBtn" title="Select a custom (imported) theme to enable" disabled>✕</button>
+        </div>
+        <div class="theme-reset-row">
+            <span class="factory-reset-link" id="themeResetLink">Factory Reset Theme Cache</span>
         </div>
 
         <div class="section">
