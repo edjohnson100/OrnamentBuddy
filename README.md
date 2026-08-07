@@ -21,14 +21,17 @@ Ornament Buddy requires a quick manual installation. You can choose to install i
 #### Option 1: Install in the Default Fusion Directory
 1. **Download:** Download the source code as a ZIP file and extract the `OrnamentBuddy-main` folder. Rename the folder to `OrnamentBuddy` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
    Download the zip file using the green `Code` button above or simply click this link: [OrnamentBuddy Main Branch](https://github.com/edjohnson100/OrnamentBuddy/archive/refs/heads/main.zip)
+   *(Alternatively, grab the `OrnamentBuddy-vX.Y.Z.zip` asset from the [latest Release](https://github.com/edjohnson100/OrnamentBuddy/releases/latest) — its folder is already named `OrnamentBuddy`, so you can skip the rename step.)*
 2. **Move the Folder:** Move the entire `OrnamentBuddy` folder into your native Fusion Add-Ins directory:
    * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns`
+     * *Note: This path is hidden by default in Windows. Copy and paste the entire path above into the File Explorer address bar to navigate there directly, bypassing the need to toggle hidden files/folders on.*
    * **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns`
+     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly. (Unverified on an actual Mac as of this writing — please confirm and adjust this note if it's not accurate.)*
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
 4. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **OrnamentBuddy** in the list of add-ins. You may want to check the **Run on Startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
 #### Option 2: Install in a Custom Directory
-1. **Download:** Download the source code as a ZIP file and extract the `OrnamentBuddy-main` folder. Rename the folder to `OrnamentBuddy` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
+1. **Download:** Download the source code as a ZIP file and extract the `OrnamentBuddy-main` folder. Rename the folder to `OrnamentBuddy` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step. (Or use the `OrnamentBuddy-vX.Y.Z.zip` asset from the [latest Release](https://github.com/edjohnson100/OrnamentBuddy/releases/latest) to skip the rename.)
 2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `OrnamentBuddy` folder inside it.
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
 4. **Add the Add-in:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
