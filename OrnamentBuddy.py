@@ -121,12 +121,12 @@ class MyHTMLEventHandler(adsk.core.HTMLEventHandler):
                 )
 
             elif action == 'export_theme':
-                ornament_logic.export_theme_logic(data.get('content'), data.get('default_name'))
+                ornament_logic.export_theme_logic(data.get('file_type'), data.get('content'), data.get('default_name'))
 
             elif action == 'import_theme':
-                content = ornament_logic.import_theme_logic()
+                content = ornament_logic.import_theme_logic(data.get('file_type'))
                 if content and palette:
-                    palette.sendInfoToHTML('theme_imported', json.dumps({'content': content}))
+                    palette.sendInfoToHTML('theme_imported', content)
 
             elif action == 'save_imported_theme':
                 theme_id = data.get('id')

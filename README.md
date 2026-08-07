@@ -45,12 +45,18 @@ For the add-in to work, your Fusion design needs two specific things:
 2.  Timeline Groups named starting with **`BG_`** (e.g., `BG_Snowflake`, `BG_Stars`) containing the bodies/features for that specific style.
 
 ### The Palette Interface
-Click the **Ornament Buddy** button in the Modify panel to open the palette.
+Click the **Ornament Buddy** button in the Modify panel to open the palette. The palette is split into two tabs:
 
+**Design tab** — everything you need for a single ornament:
 * **Name (Text):** Type a name here to instantly update the `nameText` sketch.
 * **Font Height:** Adjusts the size of the text (in mm).
 * **Style List:** Shows all timeline groups that start with `BG_`. Clicking one will unsuppress that group and suppress all others.
 * **Export:** Select your output folder and file formats (STL, 3MF, STEP). The filename is auto-generated based on the Name and Style you selected.
+* **Live Preview:** Toggle at the top of the tab — when on, edits push to your Fusion design immediately; turn it off to make several changes before syncing.
+
+**Themes tab** — customize how the palette itself looks:
+* Switch between Light, Dark, and Sepia from the dropdown in the header.
+* Open **Theme Manager** to adjust font family/size, import or export a full `style.css` theme bundle or a single `.theme.json`, remove a custom theme, or factory-reset back to the built-in three.
 
 ## Tech Stack
 
