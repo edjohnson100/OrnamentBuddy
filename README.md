@@ -14,28 +14,40 @@ Let's be honest: manually editing a sketch to change a name, then hunting throug
 
 ## Installation
 
-### Windows Users
-1.  **Download:** Download the latest installer (`OrnamentBuddy_Win.exe` or `.msi`) from the **Releases** section on the right.
-2.  **Install:** Double-click the installer to run it.
-    * *Note: If Windows protects your PC saying "Unknown Publisher," click **More Info** → **Run Anyway**.*
-3.  **Restart:** If Fusion is open, restart it to load the new add-in.
+### Manual Installation Options
 
-### Mac Users
-1.  **Download:** Download the latest package (`OrnamentBuddy_Mac.pkg`) from the **Releases** section on the right.
-2.  **Install:** Double-click the package to run the installer.
-    * *Note: If macOS prevents the install, Right-Click the file and choose **Open**, then click **Open** again in the dialog box.*
-3.  **Restart:** If Fusion is open, restart it to load the new add-in.
+Ornament Buddy requires a quick manual installation. You can choose to install it in Fusion's default directory or a custom folder of your choice.
+
+#### Option 1: Install in the Default Fusion Directory
+1. **Download:** Download the source code as a ZIP file and extract the `OrnamentBuddy-main` folder. Rename the folder to `OrnamentBuddy` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
+   Download the zip file using the green `Code` button above or simply click this link: [OrnamentBuddy Main Branch](https://github.com/edjohnson100/OrnamentBuddy/archive/refs/heads/main.zip)
+2. **Move the Folder:** Move the entire `OrnamentBuddy` folder into your native Fusion Add-Ins directory:
+   * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns`
+   * **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns`
+3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
+4. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **OrnamentBuddy** in the list of add-ins. You may want to check the **Run on Startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
+
+#### Option 2: Install in a Custom Directory
+1. **Download:** Download the source code as a ZIP file and extract the `OrnamentBuddy-main` folder. Rename the folder to `OrnamentBuddy` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
+2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `OrnamentBuddy` folder inside it.
+3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
+4. **Add the Add-in:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
+5. **Locate:** Navigate to your custom folder, select the `OrnamentBuddy` folder, and click **Select Folder**.
+6. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **OrnamentBuddy** in the list of add-ins. You may want to check the **Run on Startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
 ### Verify Installation
 Once installed, **Ornament Buddy** should be available in Fusion.
 
 1.  Open Fusion.
 2.  Look for the **Ornament Buddy** icon in the **Solid > Modify** panel.
-3.  If you don't see it:
-    * Press `Shift+S` to open **Scripts and Add-Ins**.
-    * Make sure the **Add-Ins** tab is selected.
-    * Find "Ornament Buddy" in the list and ensure **Run on Startup** is checked.
-    * Click **Run**.
+3.  If you don't see it, repeat step 4 of whichever installation option you used above.
+
+<details>
+<summary>Legacy installer (original v1.0 release only)</summary>
+
+The original `v1.0` release shipped as a compiled Windows/Mac installer instead of a manual ZIP install. That installer build is retired as of `1.2.0` — new installs and updates should use the Manual Installation steps above. If you specifically need the old installer, it's attached to the [`v1.0` release](https://github.com/edjohnson100/OrnamentBuddy/releases/tag/v1.0).
+
+</details>
 
 ## Using Ornament Buddy
 
