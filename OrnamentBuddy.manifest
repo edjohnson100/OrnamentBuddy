@@ -6,7 +6,7 @@
 	"description": {
 		"":	 "Batch configuration and export tool for personalized ornaments. | Key Features: Dynamic text updating, background/style switching, folder selection, and multi-format batch export. | Context: Custom manufacturing and personalization workflows."
 	},
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"runOnStartup": false,
 	"supportedOS": "windows|mac",
 	"editEnabled": true,
